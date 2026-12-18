@@ -4,6 +4,7 @@ import { createData } from "./inventory/data.js";
 import { reference, request, type Scenario } from "./inventory/scenarios.js";
 import { newTrace } from "./metrics/trace.js";
 import { GroqUsage, type Entry } from "./groq/usage.js";
+import { modelConfiguration } from "./groq/settings.js";
 import { traditional } from "./agents/traditional.js";
 import { optimized } from "./agents/optimized.js";
 import { code } from "./agents/code.js";
@@ -26,7 +27,7 @@ const data = createData(size);
 if (!process.env.GROQ_API_KEY) throw new Error("Variable GROQ_API_KEY manquante");
 const usage = new GroqUsage();
 await mkdir("results", { recursive: true });
-// Count previous runs today against the conservative local testing budget.
+// Include recent runs when calculating rolling minute usage.
 for (const file of await readdir("results")) {
   if (!file.endsWith(".json")) continue;
   const saved = JSON.parse(await readFile("results/" + file, "utf8")) as {
@@ -34,13 +35,11 @@ for (const file of await readdir("results")) {
   };
   usage.entries.push(
     ...(saved.entries ?? []).filter(
-      (e) =>
-        new Date(e.at).toISOString().slice(0, 10) ===
-        new Date().toISOString().slice(0, 10),
+      (e) => Date.now() - e.at < 60000,
     ),
   );
 }
-const model = process.env.GROQ_MODEL ?? "openai/gpt-oss-20b";
+const { modelId: model, reasoningEffort } = modelConfiguration();
 const runs =
   mode === "all"
     ? (["traditional", "optimized", "code"] as const)
@@ -99,7 +98,7 @@ for (const approach of runs) {
     config: {
       size,
       temperature: 0,
-      reasoningEffort: "medium",
+      reasoningEffort,
       maxOutputTokens: 2200,
     },
     answer,

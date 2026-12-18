@@ -12,7 +12,9 @@ Le scénario A classe les déficits positifs. Le scénario B sélectionne aussi 
 
 ## Installation
 
-Utilisez Node.js 22.13+ et pnpm. Lancez `pnpm install`, copiez `.env.example` vers `.env` et renseignez votre clé Groq. Gardez cette clé confidentielle. Le modèle est limité à `openai/gpt-oss-20b` avec un effort de raisonnement moyen et une température de 0.
+Utilisez Node.js 22.13+ et pnpm. Lancez `pnpm install`, copiez `.env.example` vers `.env` et renseignez votre clé Groq. Gardez cette clé confidentielle. Choisissez un modèle de conversation Groq compatible avec les appels d’outils via `GROQ_MODEL`. La température reste à 0.
+
+`GROQ_REASONING_EFFORT=auto` laisse Groq choisir son réglage. Pour un modèle compatible, vous pouvez préciser `none`, `default`, `low`, `medium` ou `high` selon les valeurs qu’il accepte. Les limites locales de débit restent conservatrices et peuvent bloquer une requête trop volumineuse.
 
 ```powershell
 pnpm typecheck
@@ -28,7 +30,7 @@ Ajoutez `--size 40` pour choisir une taille de 10 à 100 produits. Les comparais
 
 ## Mesures
 
-La fonction fetch compte les tentatives HTTP et les jetons déclarés, espace les requêtes, vérifie l’utilisation locale sur une fenêtre glissante et les en-têtes du fournisseur, puis réessaie au maximum deux fois en cas de 429. Elle s’arrête à 30 requêtes ou au budget quotidien local estimé de 40 000 jetons. Les résultats du jour UTC entrent dans ce budget. D’autres processus peuvent avoir consommé le quota du compte. Les estimations réservent une capacité de génération et évaluent la taille de l’entrée. Elles sont conservées lorsque la réponse ne fournit pas de mesure.
+La fonction fetch compte les tentatives HTTP et les jetons déclarés, espace les requêtes, vérifie l’utilisation locale sur une fenêtre glissante et les en-têtes du fournisseur, puis réessaie au maximum deux fois en cas de 429. Aucun budget local de session n’est actuellement imposé. Les limites de débit et les quotas du fournisseur restent applicables. D’autres processus peuvent avoir consommé le quota du compte. Les estimations réservent une capacité de génération et évaluent la taille de l’entrée. Elles sont conservées lorsque la réponse ne fournit pas de mesure.
 
 Les octets bruts correspondent aux résultats des outils hôtes sérialisés en UTF-8. Les octets transmis au modèle comptent les messages de rôle outil sérialisés dans la requête HTTP, y compris l’historique répété et le tableau vide. Cette mesure exclut les descriptions des outils et les autres textes du prompt. Le temps d’attente inclut l’espacement des requêtes et les limites de débit. Le temps actif correspond à la durée totale diminuée de l’attente.
 
