@@ -1,9 +1,9 @@
 export function createData(size = 40) {
-  if (!Number.isInteger(size) || size < 10 || size > 100) throw new Error('Size must be 10–100');
+  if (!Number.isInteger(size) || size < 10 || size > 100) throw new Error('La taille doit être comprise entre 10 et 100');
   const products = Array.from({ length: size }, (_, i) => {
     const id = 'P' + String(i + 1).padStart(3, '0');
     const stock = 20 + (i * 17 % 71);
-    return { id, name: 'Item ' + (i + 1), stock, demand: stock + (i * 37 % 91) - 24 };
+    return { id, name: 'Produit ' + (i + 1), stock, demand: stock + (i * 37 % 91) - 24 };
   });
   const offers = products.flatMap((p, i) => [0, 1, 2].map(j => ({
     productId: p.id, supplierId: 'S' + (j + 1),

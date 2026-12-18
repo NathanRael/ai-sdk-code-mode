@@ -1,25 +1,22 @@
-# Inventory analysis with AI SDK Code Mode
+# Analyse des stocks avec le mode code de l’AI SDK
 
-An educational comparison using Groq GPT-OSS 20B and deterministic inventory data. Code Mode lets the model write JavaScript that calls host tools inside the official isolated sandbox. The program can join, filter and calculate before returning a compact result.
+Une comparaison pédagogique utilisant Groq GPT-OSS 20B et des données de stock déterministes. Le mode code permet au modèle d’écrire du JavaScript qui appelle des outils hôtes dans le bac à sable isolé officiel. Le programme peut joindre et filtrer les données, puis effectuer des calculs avant de renvoyer un résultat compact.
 
-## Approaches
+## Approches
 
-- **Traditional** exposes four raw tools and lets the model coordinate calls.
-- **Optimized** exposes reusable product projection and offer filtering tools.
-- **Code** routes the raw tools through the official Code Mode caller. Tool output schemas describe the returned records.
+- **Classique** expose quatre outils bruts et laisse le modèle coordonner les appels.
+- **Optimisée** expose des outils réutilisables de projection des produits et de filtrage des offres.
+- **Mode code** fait passer les appels aux outils bruts par le mode code officiel. Les schémas de sortie décrivent les enregistrements renvoyés.
 
-Scenario A ranks positive deficits. Scenario B also selects the cheapest feasible offer for each of the top three products. Ties use ascending IDs. Missing offers produce null supplier and cost. Prices and costs are integer cents.
+Le scénario A classe les déficits positifs. Le scénario B sélectionne aussi l’offre réalisable la moins chère pour chacun des trois premiers produits. Les égalités sont départagées par identifiant croissant. En l’absence d’offre, le fournisseur et le coût valent null. Les prix et les coûts sont exprimés en centimes entiers.
 
-## Setup
+## Installation
 
-Use Node.js 22.13+ and pnpm. Run `pnpm install`, then copy `.env.example` to `.env` and provide your Groq key. Keep the key private. The model is restricted to `openai/gpt-oss-20b` with medium reasoning and temperature 0.
-
-Before live testing, verify your organization is on the Free plan in Groq Console. Set `GROQ_FREE_PLAN_VERIFIED=yes` in your shell for the session after verification. The flag records your confirmation and cannot independently verify billing.
+Utilisez Node.js 22.13+ et pnpm. Lancez `pnpm install`, copiez `.env.example` vers `.env` et renseignez votre clé Groq. Gardez cette clé confidentielle. Le modèle est limité à `openai/gpt-oss-20b` avec un effort de raisonnement moyen et une température de 0.
 
 ```powershell
 pnpm typecheck
 pnpm test
-$env:GROQ_FREE_PLAN_VERIFIED = 'yes'
 pnpm run traditional --scenario A
 pnpm run optimized --scenario A
 pnpm run code --scenario B --verbose
@@ -27,13 +24,13 @@ pnpm run compare --scenario A
 pnpm run compare --scenario B
 ```
 
-Add `--size 40` to select a dataset size from 10 to 100. Comparisons run sequentially. Each run saves JSON in `results/` with the answer, reference, metrics and trace. Verbose mode prints host results and generated programs. The native sandbox needs a supported OS environment. On Linux it requires Bubblewrap and permitted namespaces. Windows uses AppContainer.
+Ajoutez `--size 40` pour choisir une taille de 10 à 100 produits. Les comparaisons s’exécutent séquentiellement. Chaque exécution enregistre dans `results/` un fichier JSON contenant la réponse, la référence, les mesures et la trace. Le mode détaillé affiche les résultats des outils et les programmes générés. Le bac à sable natif nécessite un système compatible. Sous Linux, il requiert Bubblewrap et des espaces de noms autorisés. Windows utilise AppContainer.
 
-## Measurement
+## Mesures
 
-The fetch wrapper counts HTTP attempts and reported usage, paces requests, checks rolling local usage and provider headers, and retries 429s up to twice. It stops at 30 requests or an estimated 40,000-token local daily testing budget. Previous result files from the current UTC day count toward this budget. Other processes may have consumed account quota. Estimates reserve completion capacity and approximate input size. The wrapper retains estimates for responses without usage.
+La fonction fetch compte les tentatives HTTP et les jetons déclarés, espace les requêtes, vérifie l’utilisation locale sur une fenêtre glissante et les en-têtes du fournisseur, puis réessaie au maximum deux fois en cas de 429. Elle s’arrête à 30 requêtes ou au budget quotidien local estimé de 40 000 jetons. Les résultats du jour UTC entrent dans ce budget. D’autres processus peuvent avoir consommé le quota du compte. Les estimations réservent une capacité de génération et évaluent la taille de l’entrée. Elles sont conservées lorsque la réponse ne fournit pas de mesure.
 
-Raw bytes are UTF-8 serialized host results. Model tool bytes count serialized tool-role messages at the HTTP request boundary, including repeated history and the empty array overhead. These are bytes, not tokens, and exclude tool descriptions and other prompt text. Wait time includes pacing and rate-limit delays. Active time subtracts waiting from elapsed time.
+Les octets bruts correspondent aux résultats des outils hôtes sérialisés en UTF-8. Les octets transmis au modèle comptent les messages de rôle outil sérialisés dans la requête HTTP, y compris l’historique répété et le tableau vide. Cette mesure exclut les descriptions des outils et les autres textes du prompt. Le temps d’attente inclut l’espacement des requêtes et les limites de débit. Le temps actif correspond à la durée totale diminuée de l’attente.
 
 ## Recorded experiments
 
@@ -54,13 +51,13 @@ The initial A run used a 1200-token per-call output cap. Optimized output was tr
 
 For B, the corrected program performed the join, ranking and dependent supplier and quote calls in the sandbox. It returned the correct answer and used fewer reported tokens and HTTP requests than the other recorded B runs. For A it also reduced tool-message bytes. These results cannot establish a general advantage. The sample is small, the implementation changed mid-experiment, and rate pacing dominates elapsed time. Generated programs can fail to parse or calculate correctly.
 
-The account was confirmed Free by the user. Across all eight runs, 19 HTTP requests consumed 30,237 reported tokens. Two failed requests lacked usage, with 5,184 estimated tokens reserved. Local budget accounting totals 35,421 tokens. No paid services were activated.
+Across all eight runs, 19 HTTP requests consumed 30,237 reported tokens. Two failed requests lacked usage, with 5,184 estimated tokens reserved. Local budget accounting totals 35,421 tokens.
 
 For a 60-second Short, use the saved B Code Mode trace to show the generated program and compact result. To run it live, use `pnpm run code --scenario B --verbose`. Live rate-limit waits may exceed a minute.
 
-## References
+## Références
 
-- [AI SDK 7.1 announcement](https://vercel.com/blog/ai-sdk-7-1#code-mode)
-- [Code Mode documentation](https://ai-sdk.dev/docs/ai-sdk-core/code-mode)
-- [Groq provider documentation](https://ai-sdk.dev/providers/ai-sdk-providers/groq)
-- [Groq rate limits](https://console.groq.com/docs/rate-limits)
+- [Annonce de l’AI SDK 7.1](https://vercel.com/blog/ai-sdk-7-1#code-mode)
+- [Documentation du mode code](https://ai-sdk.dev/docs/ai-sdk-core/code-mode)
+- [Documentation du fournisseur Groq](https://ai-sdk.dev/providers/ai-sdk-providers/groq)
+- [Limites de débit Groq](https://console.groq.com/docs/rate-limits)
