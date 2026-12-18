@@ -1,8 +1,9 @@
 import { mkdir, writeFile, readdir, readFile } from "node:fs/promises";
-import { isDeepStrictEqual } from "node:util";
+import { isDeepStrictEqual, styleText } from "node:util";
 import { createData } from "./inventory/data.js";
 import { reference, request, type Scenario } from "./inventory/scenarios.js";
 import { newTrace } from "./metrics/trace.js";
+import { approachLabels, showRunDetails } from "./metrics/demo-output.js";
 import { GroqUsage, type Entry } from "./groq/usage.js";
 import { modelConfiguration } from "./groq/settings.js";
 import { traditional } from "./agents/traditional.js";
@@ -44,15 +45,13 @@ const runs =
   mode === "all"
     ? (["traditional", "optimized", "code"] as const)
     : ([mode] as const);
-const rows: Record<string, unknown>[] = [];
-const approachLabels: Record<string, string> = {
-  traditional: "Classique",
-  optimized: "Optimisée",
-  code: "Mode code",
-};
+const rows: string[][] = [];
+const verbose = args.includes("--verbose") || args.includes("--trace");
+if (verbose) console.log(styleText("cyan", "\nPrompt soumis à l’agent"));
 console.log(`Modèle ${model} | Scénario ${scenario}\n${request(scenario)}`);
 await mkdir("results", { recursive: true });
 for (const approach of runs) {
+  if (verbose) console.log(styleText("cyan", `\nApproche : ${approachLabels[approach]}`));
   const trace = newTrace();
   const start = Date.now(),
     first = usage.entries.length,
@@ -112,35 +111,35 @@ for (const approach of runs) {
   };
   const path = `results/${timestamp.replace(/[:.]/g, "-")}-${scenario}-${approach}.json`;
   await writeFile(path, JSON.stringify(result, null, 2));
-  const displayAnswer = answer as {
-    items: { productId: string; deficit: number; supplierId?: string | null; cost?: number | null }[];
-  } | null;
-  console.log(
-    approachLabels[approach],
-    displayAnswer ? JSON.stringify(displayAnswer.items.map((item) => ({
-      produit: item.productId,
-      déficit: item.deficit,
-      ...("supplierId" in item ? { fournisseur: item.supplierId, coût: item.cost } : {}),
-    }))) : "Aucun résultat",
-    correct ? "Correct" : "ÉCHEC",
-    error ? "Consultez le fichier de résultats pour le détail de l’erreur." : "",
-    path,
-  );
-  if (args.includes("--verbose")) console.log(JSON.stringify(trace, null, 2));
-  rows.push({
-    Approche: approachLabels[approach],
-    Correct: correct ? "Oui" : "Non",
-    "Jetons d’entrée": metrics.inputTokens,
-    "Jetons de sortie": metrics.outputTokens,
-    "Jetons totaux": metrics.totalTokens,
-    Requêtes: metrics.requests,
-    "Appels hôte": metrics.hostCalls,
-    Programmes: metrics.programs,
-    "Octets bruts": metrics.rawBytes,
-    "Octets outils transmis": metrics.modelToolBytes,
-    "Durée (ms)": metrics.elapsedMs,
-    "Attente (ms)": metrics.waitMs,
-    "Durée active (ms)": metrics.activeMs,
+  if (verbose) showRunDetails({
+    answer, correct, error, metrics, trace, path,
+    codeMode: approach === "code",
+    rawTrace: args.includes("--trace"),
   });
+  rows.push([
+    approachLabels[approach],
+    correct ? "✓ Réussi" : "✗ Échec",
+    String(metrics.totalTokens),
+    String(metrics.requests),
+    String(metrics.modelToolBytes),
+    (metrics.activeMs / 1000).toFixed(2),
+  ]);
 }
-console.table(rows);
+const headers = [
+  "Approche", "Réussite", "Tokens", "Appels LLM",
+  "Données transmises (octets)", "Durée active (s)",
+];
+const widths = headers.map((header, i) =>
+  Math.max(header.length, ...rows.map((row) => row[i].length)),
+);
+const formatRow = (row: string[]) =>
+  row.map((value, i) => i < 2 ? value.padEnd(widths[i]) : value.padStart(widths[i])).join(" | ");
+console.log(styleText("cyan", formatRow(headers)));
+console.log(widths.map((width) => "-".repeat(width)).join("-+-"));
+for (const row of rows) {
+  const cells = row.map((value, i) => {
+    const padded = i < 2 ? value.padEnd(widths[i]) : value.padStart(widths[i]);
+    return i === 1 ? styleText(value.startsWith("✓") ? "green" : "red", padded) : padded;
+  });
+  console.log(cells.join(" | "));
+}

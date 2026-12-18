@@ -26,7 +26,16 @@ pnpm run compare --scenario A
 pnpm run compare --scenario B
 ```
 
-Ajoutez `--size 40` pour choisir une taille de 10 à 100 produits. Les comparaisons s’exécutent séquentiellement. Chaque exécution enregistre dans `results/` un fichier JSON contenant la réponse, la référence, les mesures et la trace. Le mode détaillé affiche les résultats des outils et les programmes générés. Le bac à sable natif nécessite un système compatible. Sous Linux, il requiert Bubblewrap et des espaces de noms autorisés. Windows utilise AppContainer.
+Ajoutez `--size 40` pour choisir une taille de 10 à 100 produits. Les comparaisons s’exécutent séquentiellement. Chaque exécution enregistre dans `results/` un fichier JSON contenant la réponse, la référence, les mesures et la trace. Le mode détaillé affiche les appels aux outils et les programmes générés. Le bac à sable natif nécessite un système compatible. Sous Linux, il requiert Bubblewrap et des espaces de noms autorisés. Windows utilise AppContainer.
+
+## Démonstration en 60 secondes
+
+- Ouvrez `src/agents/traditional.ts` pour montrer les outils appelés directement.
+- Montrez `src/agents/optimized.ts` pour les outils avec filtres et projections.
+- Dans `src/agents/code.ts`, repérez `codeModeTool`, les mêmes outils métier, `experimental_toolCallers` et `generateText`. Le développeur configure ces éléments, puis le LLM génère le JavaScript exécuté dans le bac à sable.
+- Pour afficher le programme généré, les appels et le résultat, lancez `pnpm run code --scenario B --verbose`. La comparaison complète reste disponible avec `pnpm run compare --scenario B`.
+
+Ajoutez `--trace` pour afficher également la trace JSON complète. Les fichiers de résultats contiennent toujours les détails enregistrés.
 
 ## Mesures
 
