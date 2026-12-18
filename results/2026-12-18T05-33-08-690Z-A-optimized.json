@@ -1,0 +1,289 @@
+{
+  "timestamp": "2026-12-18T05:33:08.690Z",
+  "model": "openai/gpt-oss-20b",
+  "scenario": "A",
+  "approach": "optimized",
+  "config": {
+    "size": 40,
+    "temperature": 0,
+    "reasoningEffort": "medium"
+  },
+  "answer": null,
+  "expected": {
+    "items": [
+      {
+        "productId": "P028",
+        "deficit": 65
+      },
+      {
+        "productId": "P023",
+        "deficit": 62
+      },
+      {
+        "productId": "P018",
+        "deficit": 59
+      },
+      {
+        "productId": "P013",
+        "deficit": 56
+      },
+      {
+        "productId": "P040",
+        "deficit": 54
+      }
+    ]
+  },
+  "correct": false,
+  "error": "Unterminated string in JSON at position 55 (line 1 column 56)",
+  "metrics": {
+    "inputTokens": 1483,
+    "outputTokens": 1452,
+    "totalTokens": 2935,
+    "requests": 2,
+    "hostCalls": 1,
+    "programs": 0,
+    "rawBytes": 1491,
+    "modelToolBytes": 1900,
+    "elapsedMs": 13461,
+    "waitMs": 10723,
+    "activeMs": 2738
+  },
+  "entries": [
+    {
+      "at": 1797571980305,
+      "input": 331,
+      "output": 252,
+      "total": 583,
+      "status": 200,
+      "estimate": 1691,
+      "toolBytes": 2
+    },
+    {
+      "at": 1797571986806,
+      "input": 1152,
+      "output": 1200,
+      "total": 2352,
+      "status": 200,
+      "estimate": 2728,
+      "toolBytes": 1898
+    }
+  ],
+  "trace": {
+    "host": [
+      {
+        "name": "queryProducts",
+        "input": {
+          "fields": [
+            "id",
+            "demand",
+            "stock"
+          ]
+        },
+        "result": [
+          {
+            "id": "P001",
+            "demand": -4,
+            "stock": 20
+          },
+          {
+            "id": "P002",
+            "demand": 50,
+            "stock": 37
+          },
+          {
+            "id": "P003",
+            "demand": 104,
+            "stock": 54
+          },
+          {
+            "id": "P004",
+            "demand": 67,
+            "stock": 71
+          },
+          {
+            "id": "P005",
+            "demand": 121,
+            "stock": 88
+          },
+          {
+            "id": "P006",
+            "demand": 13,
+            "stock": 34
+          },
+          {
+            "id": "P007",
+            "demand": 67,
+            "stock": 51
+          },
+          {
+            "id": "P008",
+            "demand": 121,
+            "stock": 68
+          },
+          {
+            "id": "P009",
+            "demand": 84,
+            "stock": 85
+          },
+          {
+            "id": "P010",
+            "demand": 67,
+            "stock": 31
+          },
+          {
+            "id": "P011",
+            "demand": 30,
+            "stock": 48
+          },
+          {
+            "id": "P012",
+            "demand": 84,
+            "stock": 65
+          },
+          {
+            "id": "P013",
+            "demand": 138,
+            "stock": 82
+          },
+          {
+            "id": "P014",
+            "demand": 30,
+            "stock": 28
+          },
+          {
+            "id": "P015",
+            "demand": 84,
+            "stock": 45
+          },
+          {
+            "id": "P016",
+            "demand": 47,
+            "stock": 62
+          },
+          {
+            "id": "P017",
+            "demand": 101,
+            "stock": 79
+          },
+          {
+            "id": "P018",
+            "demand": 84,
+            "stock": 25
+          },
+          {
+            "id": "P019",
+            "demand": 47,
+            "stock": 42
+          },
+          {
+            "id": "P020",
+            "demand": 101,
+            "stock": 59
+          },
+          {
+            "id": "P021",
+            "demand": 64,
+            "stock": 76
+          },
+          {
+            "id": "P022",
+            "demand": 47,
+            "stock": 22
+          },
+          {
+            "id": "P023",
+            "demand": 101,
+            "stock": 39
+          },
+          {
+            "id": "P024",
+            "demand": 64,
+            "stock": 56
+          },
+          {
+            "id": "P025",
+            "demand": 118,
+            "stock": 73
+          },
+          {
+            "id": "P026",
+            "demand": 81,
+            "stock": 90
+          },
+          {
+            "id": "P027",
+            "demand": 64,
+            "stock": 36
+          },
+          {
+            "id": "P028",
+            "demand": 118,
+            "stock": 53
+          },
+          {
+            "id": "P029",
+            "demand": 81,
+            "stock": 70
+          },
+          {
+            "id": "P030",
+            "demand": 135,
+            "stock": 87
+          },
+          {
+            "id": "P031",
+            "demand": 27,
+            "stock": 33
+          },
+          {
+            "id": "P032",
+            "demand": 81,
+            "stock": 50
+          },
+          {
+            "id": "P033",
+            "demand": 44,
+            "stock": 67
+          },
+          {
+            "id": "P034",
+            "demand": 98,
+            "stock": 84
+          },
+          {
+            "id": "P035",
+            "demand": 81,
+            "stock": 30
+          },
+          {
+            "id": "P036",
+            "demand": 44,
+            "stock": 47
+          },
+          {
+            "id": "P037",
+            "demand": 98,
+            "stock": 64
+          },
+          {
+            "id": "P038",
+            "demand": 61,
+            "stock": 81
+          },
+          {
+            "id": "P039",
+            "demand": 44,
+            "stock": 27
+          },
+          {
+            "id": "P040",
+            "demand": 98,
+            "stock": 44
+          }
+        ],
+        "bytes": 1491
+      }
+    ],
+    "programs": []
+  }
+}

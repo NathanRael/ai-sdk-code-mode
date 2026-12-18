@@ -1,0 +1,66 @@
+{
+  "timestamp": "2026-12-18T05:33:48.282Z",
+  "model": "openai/gpt-oss-20b",
+  "scenario": "A",
+  "approach": "code",
+  "config": {
+    "size": 40,
+    "temperature": 0,
+    "reasoningEffort": "medium"
+  },
+  "answer": null,
+  "expected": {
+    "items": [
+      {
+        "productId": "P028",
+        "deficit": 65
+      },
+      {
+        "productId": "P023",
+        "deficit": 62
+      },
+      {
+        "productId": "P018",
+        "deficit": 59
+      },
+      {
+        "productId": "P013",
+        "deficit": 56
+      },
+      {
+        "productId": "P040",
+        "deficit": 54
+      }
+    ]
+  },
+  "correct": false,
+  "error": "Failed to parse tool call arguments as JSON",
+  "metrics": {
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "totalTokens": 2052,
+    "requests": 1,
+    "hostCalls": 0,
+    "programs": 0,
+    "rawBytes": 0,
+    "modelToolBytes": 2,
+    "elapsedMs": 39591,
+    "waitMs": 38652,
+    "activeMs": 939
+  },
+  "entries": [
+    {
+      "at": 1797572027347,
+      "input": 0,
+      "output": 0,
+      "total": 2052,
+      "status": 400,
+      "estimate": 2052,
+      "toolBytes": 2
+    }
+  ],
+  "trace": {
+    "host": [],
+    "programs": []
+  }
+}

@@ -1,0 +1,625 @@
+{
+  "timestamp": "2026-12-18T05:36:53.512Z",
+  "model": "openai/gpt-oss-20b",
+  "scenario": "B",
+  "approach": "traditional",
+  "config": {
+    "size": 40,
+    "temperature": 0,
+    "reasoningEffort": "medium",
+    "maxOutputTokens": 2200
+  },
+  "answer": {
+    "items": [
+      {
+        "productId": "P028",
+        "deficit": 65,
+        "supplierId": "S2",
+        "cost": 9360
+      },
+      {
+        "productId": "P023",
+        "deficit": 62,
+        "supplierId": "S1",
+        "cost": 16616
+      },
+      {
+        "productId": "P018",
+        "deficit": 59,
+        "supplierId": "S2",
+        "cost": 12036
+      }
+    ]
+  },
+  "expected": {
+    "items": [
+      {
+        "productId": "P028",
+        "deficit": 65,
+        "supplierId": "S2",
+        "cost": 9360
+      },
+      {
+        "productId": "P023",
+        "deficit": 62,
+        "supplierId": "S1",
+        "cost": 16616
+      },
+      {
+        "productId": "P018",
+        "deficit": 59,
+        "supplierId": "S2",
+        "cost": 12036
+      }
+    ]
+  },
+  "correct": true,
+  "error": null,
+  "metrics": {
+    "inputTokens": 8500,
+    "outputTokens": 1604,
+    "totalTokens": 10104,
+    "requests": 5,
+    "hostCalls": 4,
+    "programs": 0,
+    "rawBytes": 3697,
+    "modelToolBytes": 14605,
+    "elapsedMs": 127748,
+    "waitMs": 123028,
+    "activeMs": 4720
+  },
+  "entries": [
+    {
+      "at": 1797572085778,
+      "input": 362,
+      "output": 130,
+      "total": 492,
+      "status": 200,
+      "estimate": 2866,
+      "toolBytes": 2,
+      "reported": true
+    },
+    {
+      "at": 1797572092278,
+      "input": 1100,
+      "output": 19,
+      "total": 1119,
+      "status": 200,
+      "estimate": 3813,
+      "toolBytes": 2159,
+      "reported": true
+    },
+    {
+      "at": 1797572098778,
+      "input": 1533,
+      "output": 943,
+      "total": 2476,
+      "status": 200,
+      "estimate": 4337,
+      "toolBytes": 3536,
+      "reported": true
+    },
+    {
+      "at": 1797572152333,
+      "input": 2597,
+      "output": 111,
+      "total": 2708,
+      "status": 200,
+      "estimate": 5273,
+      "toolBytes": 4046,
+      "reported": true
+    },
+    {
+      "at": 1797572212399,
+      "input": 2908,
+      "output": 401,
+      "total": 3309,
+      "status": 200,
+      "estimate": 5712,
+      "toolBytes": 4862,
+      "reported": true
+    }
+  ],
+  "trace": {
+    "host": [
+      {
+        "name": "getInventory",
+        "input": {},
+        "result": [
+          {
+            "id": "P001",
+            "name": "Item 1",
+            "stock": 20
+          },
+          {
+            "id": "P002",
+            "name": "Item 2",
+            "stock": 37
+          },
+          {
+            "id": "P003",
+            "name": "Item 3",
+            "stock": 54
+          },
+          {
+            "id": "P004",
+            "name": "Item 4",
+            "stock": 71
+          },
+          {
+            "id": "P005",
+            "name": "Item 5",
+            "stock": 88
+          },
+          {
+            "id": "P006",
+            "name": "Item 6",
+            "stock": 34
+          },
+          {
+            "id": "P007",
+            "name": "Item 7",
+            "stock": 51
+          },
+          {
+            "id": "P008",
+            "name": "Item 8",
+            "stock": 68
+          },
+          {
+            "id": "P009",
+            "name": "Item 9",
+            "stock": 85
+          },
+          {
+            "id": "P010",
+            "name": "Item 10",
+            "stock": 31
+          },
+          {
+            "id": "P011",
+            "name": "Item 11",
+            "stock": 48
+          },
+          {
+            "id": "P012",
+            "name": "Item 12",
+            "stock": 65
+          },
+          {
+            "id": "P013",
+            "name": "Item 13",
+            "stock": 82
+          },
+          {
+            "id": "P014",
+            "name": "Item 14",
+            "stock": 28
+          },
+          {
+            "id": "P015",
+            "name": "Item 15",
+            "stock": 45
+          },
+          {
+            "id": "P016",
+            "name": "Item 16",
+            "stock": 62
+          },
+          {
+            "id": "P017",
+            "name": "Item 17",
+            "stock": 79
+          },
+          {
+            "id": "P018",
+            "name": "Item 18",
+            "stock": 25
+          },
+          {
+            "id": "P019",
+            "name": "Item 19",
+            "stock": 42
+          },
+          {
+            "id": "P020",
+            "name": "Item 20",
+            "stock": 59
+          },
+          {
+            "id": "P021",
+            "name": "Item 21",
+            "stock": 76
+          },
+          {
+            "id": "P022",
+            "name": "Item 22",
+            "stock": 22
+          },
+          {
+            "id": "P023",
+            "name": "Item 23",
+            "stock": 39
+          },
+          {
+            "id": "P024",
+            "name": "Item 24",
+            "stock": 56
+          },
+          {
+            "id": "P025",
+            "name": "Item 25",
+            "stock": 73
+          },
+          {
+            "id": "P026",
+            "name": "Item 26",
+            "stock": 90
+          },
+          {
+            "id": "P027",
+            "name": "Item 27",
+            "stock": 36
+          },
+          {
+            "id": "P028",
+            "name": "Item 28",
+            "stock": 53
+          },
+          {
+            "id": "P029",
+            "name": "Item 29",
+            "stock": 70
+          },
+          {
+            "id": "P030",
+            "name": "Item 30",
+            "stock": 87
+          },
+          {
+            "id": "P031",
+            "name": "Item 31",
+            "stock": 33
+          },
+          {
+            "id": "P032",
+            "name": "Item 32",
+            "stock": 50
+          },
+          {
+            "id": "P033",
+            "name": "Item 33",
+            "stock": 67
+          },
+          {
+            "id": "P034",
+            "name": "Item 34",
+            "stock": 84
+          },
+          {
+            "id": "P035",
+            "name": "Item 35",
+            "stock": 30
+          },
+          {
+            "id": "P036",
+            "name": "Item 36",
+            "stock": 47
+          },
+          {
+            "id": "P037",
+            "name": "Item 37",
+            "stock": 64
+          },
+          {
+            "id": "P038",
+            "name": "Item 38",
+            "stock": 81
+          },
+          {
+            "id": "P039",
+            "name": "Item 39",
+            "stock": 27
+          },
+          {
+            "id": "P040",
+            "name": "Item 40",
+            "stock": 44
+          }
+        ],
+        "bytes": 1672
+      },
+      {
+        "name": "getDemand",
+        "input": {},
+        "result": [
+          {
+            "id": "P001",
+            "demand": -4
+          },
+          {
+            "id": "P002",
+            "demand": 50
+          },
+          {
+            "id": "P003",
+            "demand": 104
+          },
+          {
+            "id": "P004",
+            "demand": 67
+          },
+          {
+            "id": "P005",
+            "demand": 121
+          },
+          {
+            "id": "P006",
+            "demand": 13
+          },
+          {
+            "id": "P007",
+            "demand": 67
+          },
+          {
+            "id": "P008",
+            "demand": 121
+          },
+          {
+            "id": "P009",
+            "demand": 84
+          },
+          {
+            "id": "P010",
+            "demand": 67
+          },
+          {
+            "id": "P011",
+            "demand": 30
+          },
+          {
+            "id": "P012",
+            "demand": 84
+          },
+          {
+            "id": "P013",
+            "demand": 138
+          },
+          {
+            "id": "P014",
+            "demand": 30
+          },
+          {
+            "id": "P015",
+            "demand": 84
+          },
+          {
+            "id": "P016",
+            "demand": 47
+          },
+          {
+            "id": "P017",
+            "demand": 101
+          },
+          {
+            "id": "P018",
+            "demand": 84
+          },
+          {
+            "id": "P019",
+            "demand": 47
+          },
+          {
+            "id": "P020",
+            "demand": 101
+          },
+          {
+            "id": "P021",
+            "demand": 64
+          },
+          {
+            "id": "P022",
+            "demand": 47
+          },
+          {
+            "id": "P023",
+            "demand": 101
+          },
+          {
+            "id": "P024",
+            "demand": 64
+          },
+          {
+            "id": "P025",
+            "demand": 118
+          },
+          {
+            "id": "P026",
+            "demand": 81
+          },
+          {
+            "id": "P027",
+            "demand": 64
+          },
+          {
+            "id": "P028",
+            "demand": 118
+          },
+          {
+            "id": "P029",
+            "demand": 81
+          },
+          {
+            "id": "P030",
+            "demand": 135
+          },
+          {
+            "id": "P031",
+            "demand": 27
+          },
+          {
+            "id": "P032",
+            "demand": 81
+          },
+          {
+            "id": "P033",
+            "demand": 44
+          },
+          {
+            "id": "P034",
+            "demand": 98
+          },
+          {
+            "id": "P035",
+            "demand": 81
+          },
+          {
+            "id": "P036",
+            "demand": 44
+          },
+          {
+            "id": "P037",
+            "demand": 98
+          },
+          {
+            "id": "P038",
+            "demand": 61
+          },
+          {
+            "id": "P039",
+            "demand": 44
+          },
+          {
+            "id": "P040",
+            "demand": 98
+          }
+        ],
+        "bytes": 1051
+      },
+      {
+        "name": "getSuppliers",
+        "input": {
+          "productIds": [
+            "P028",
+            "P023",
+            "P018"
+          ]
+        },
+        "result": [
+          {
+            "productId": "P018",
+            "supplierId": "S1"
+          },
+          {
+            "productId": "P018",
+            "supplierId": "S2"
+          },
+          {
+            "productId": "P018",
+            "supplierId": "S3"
+          },
+          {
+            "productId": "P023",
+            "supplierId": "S1"
+          },
+          {
+            "productId": "P023",
+            "supplierId": "S2"
+          },
+          {
+            "productId": "P023",
+            "supplierId": "S3"
+          },
+          {
+            "productId": "P028",
+            "supplierId": "S1"
+          },
+          {
+            "productId": "P028",
+            "supplierId": "S2"
+          },
+          {
+            "productId": "P028",
+            "supplierId": "S3"
+          }
+        ],
+        "bytes": 352
+      },
+      {
+        "name": "getQuotes",
+        "input": {
+          "supplierIds": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "productIds": [
+            "P028",
+            "P023",
+            "P018"
+          ]
+        },
+        "result": [
+          {
+            "productId": "P018",
+            "supplierId": "S1",
+            "quantity": 31,
+            "unitPrice": 173
+          },
+          {
+            "productId": "P018",
+            "supplierId": "S2",
+            "quantity": 60,
+            "unitPrice": 204
+          },
+          {
+            "productId": "P018",
+            "supplierId": "S3",
+            "quantity": 89,
+            "unitPrice": 235
+          },
+          {
+            "productId": "P023",
+            "supplierId": "S1",
+            "quantity": 96,
+            "unitPrice": 268
+          },
+          {
+            "productId": "P023",
+            "supplierId": "S2",
+            "quantity": 25,
+            "unitPrice": 299
+          },
+          {
+            "productId": "P023",
+            "supplierId": "S3",
+            "quantity": 54,
+            "unitPrice": 330
+          },
+          {
+            "productId": "P028",
+            "supplierId": "S1",
+            "quantity": 61,
+            "unitPrice": 113
+          },
+          {
+            "productId": "P028",
+            "supplierId": "S2",
+            "quantity": 90,
+            "unitPrice": 144
+          },
+          {
+            "productId": "P028",
+            "supplierId": "S3",
+            "quantity": 19,
+            "unitPrice": 175
+          }
+        ],
+        "bytes": 622
+      }
+    ],
+    "programs": [],
+    "finalText": "{\"items\":[{\"productId\":\"P028\",\"deficit\":65,\"supplierId\":\"S2\",\"cost\":9360},{\"productId\":\"P023\",\"deficit\":62,\"supplierId\":\"S1\",\"cost\":16616},{\"productId\":\"P018\",\"deficit\":59,\"supplierId\":\"S2\",\"cost\":12036}]}",
+    "finishReason": "stop"
+  }
+}
