@@ -1,8 +1,8 @@
 import { generateText, isStepCount, type ToolSet, type Experimental_ToolCallers } from 'ai';
-import { settings } from './settings.js';
-import { GroqUsage } from './groq-usage.js';
-import { request, outputSchema, type Scenario } from './scenarios.js';
-import type { Trace } from './trace.js';
+import { settings } from '../groq/settings.js';
+import { GroqUsage } from '../groq/usage.js';
+import { request, outputSchema, type Scenario } from '../inventory/scenarios.js';
+import type { Trace } from '../metrics/trace.js';
 
 export async function runAgent<T extends ToolSet>(tools:T, scenario:Scenario, usage:GroqUsage, trace:Trace,
   callers?:Experimental_ToolCallers<T>) {

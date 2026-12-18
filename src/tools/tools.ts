@@ -1,7 +1,7 @@
 import { tool } from 'ai';
 import { z } from 'zod';
-import type { Data } from './data.js';
-import type { Trace } from './trace.js';
+import type { Data } from '../inventory/data.js';
+import type { Trace } from '../metrics/trace.js';
 
 const ids = z.array(z.string()).max(100);
 const inventoryRow = z.object({id:z.string(),name:z.string(),stock:z.number()});

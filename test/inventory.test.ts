@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createData } from '../src/data.js';
-import { reference, outputSchema } from '../src/scenarios.js';
-import { makeTools, optimizedTools } from '../src/tools.js';
-import { newTrace } from '../src/trace.js';
+import { createData } from '../src/inventory/data.js';
+import { reference, outputSchema } from '../src/inventory/scenarios.js';
+import { makeTools, optimizedTools } from '../src/tools/tools.js';
+import { newTrace } from '../src/metrics/trace.js';
 import { experimental_runCodeMode } from '@ai-sdk/code-mode';
-import { GroqUsage } from '../src/groq-usage.js';
+import { GroqUsage } from '../src/groq/usage.js';
 import { createGroq } from '@ai-sdk/groq';
 import { generateText } from 'ai';
 function array<T>(value:T[] | AsyncIterable<T[]>):T[] {

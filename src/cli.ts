@@ -1,12 +1,12 @@
 import { mkdir, writeFile, readdir, readFile } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
-import { createData } from "./data.js";
-import { reference, request, type Scenario } from "./scenarios.js";
-import { newTrace } from "./trace.js";
-import { GroqUsage, type Entry } from "./groq-usage.js";
-import { traditional } from "./traditional.js";
-import { optimized } from "./optimized.js";
-import { code } from "./code.js";
+import { createData } from "./inventory/data.js";
+import { reference, request, type Scenario } from "./inventory/scenarios.js";
+import { newTrace } from "./metrics/trace.js";
+import { GroqUsage, type Entry } from "./groq/usage.js";
+import { traditional } from "./agents/traditional.js";
+import { optimized } from "./agents/optimized.js";
+import { code } from "./agents/code.js";
 
 process.loadEnvFile?.();
 const args = process.argv.slice(2);

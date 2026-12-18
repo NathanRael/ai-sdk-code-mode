@@ -1,5 +1,5 @@
 import { createGroq } from '@ai-sdk/groq';
-import { GroqUsage } from './groq-usage.js';
+import { GroqUsage } from './usage.js';
 import { z } from 'zod';
 
 export function settings(usage: GroqUsage) {
