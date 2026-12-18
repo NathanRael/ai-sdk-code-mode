@@ -1,0 +1,28 @@
+{
+  "name": "code-mode-demo",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.26.1",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "traditional": "tsx src/cli.ts traditional",
+    "optimized": "tsx src/cli.ts optimized",
+    "code": "tsx src/cli.ts code",
+    "compare": "tsx src/cli.ts all",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/code-mode": "2.0.12",
+    "@ai-sdk/groq": "4.0.99",
+    "ai": "7.1.12",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.0",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  }
+}
